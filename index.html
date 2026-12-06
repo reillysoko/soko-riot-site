@@ -36,15 +36,7 @@ h2{font:900 clamp(34px,5vw,52px)/1.05 "Big Shoulders Stencil Display",Impact,san
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <linearGradient id="wmchr" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="165">
-      <stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#c9cbd1"/><stop offset=".52" stop-color="#6d7079"/><stop offset=".64" stop-color="#e6e7ea"/><stop offset="1" stop-color="#8b8e96"/>
-    </linearGradient>
-    <filter id="snow" x="-5%" y="-10%" width="110%" height="120%">
-      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="t"/>
-      <feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <symbol id="wm" viewBox="-24 -15 1074 195">
-      <g fill="none" stroke="url(#wmchr)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" filter="url(#snow)">
+    <g id="L" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M80 32 C70 4 14 0 13 42 C12 76 86 74 86 116 C86 162 22 166 8 134"/>
         <path d="M168 14 C118 12 114 152 164 154 C216 156 214 16 168 14 Z"/>
         <path d="M258 12 L262 156 M326 16 L266 96 M286 78 L338 152"/>
@@ -53,7 +45,59 @@ h2{font:900 clamp(34px,5vw,52px)/1.05 "Big Shoulders Stencil Display",Impact,san
         <path d="M688 152 L716 14"/>
         <path d="M790 42 C752 40 750 152 788 154 C826 156 828 44 790 42 Z"/>
         <path d="M852 30 Q930 18 1014 22 M936 26 L922 156"/>
-      </g>
+    </g>
+    <filter id="snowtex" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="2" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.8" result="lit"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting>
+      <feComponentTransfer in="lit" result="lit2"><feFuncR type="linear" slope="1.25" intercept=".12"/><feFuncG type="linear" slope="1.25" intercept=".12"/><feFuncB type="linear" slope="1.25" intercept=".15"/></feComponentTransfer>
+      <feComposite in="lit2" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <filter id="slab" x="-8%" y="-15%" width="116%" height="135%">
+      <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="7" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="34" result="d0"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".25" numOctaves="2" seed="12" result="w3"/>
+      <feDisplacementMap in="d0" in2="w3" scale="14" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="2" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="1.8" result="lit"><feDistantLight azimuth="235" elevation="48"/></feDiffuseLighting>
+      <feComponentTransfer in="lit" result="lit2"><feFuncR type="linear" slope="1.2" intercept=".14"/><feFuncG type="linear" slope="1.2" intercept=".14"/><feFuncB type="linear" slope="1.2" intercept=".22"/></feComponentTransfer>
+      <feComposite in="lit2" in2="d" operator="in" result="tex"/>
+      <feGaussianBlur in="d" stdDeviation="14" result="b"/><feOffset in="b" dy="16" result="bo"/>
+      <feFlood flood-color="#000" flood-opacity=".7"/><feComposite in2="bo" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="tex"/></feMerge>
+    </filter>
+    <filter id="ridge" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="3" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="18" result="d1"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="w2"/>
+      <feDisplacementMap in="d1" in2="w2" scale="9" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="3" seed="11" result="n"/>
+      <feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="2.6" result="lit"><feDistantLight azimuth="235" elevation="42"/></feDiffuseLighting>
+      <feComponentTransfer in="lit" result="lit2"><feFuncR type="linear" slope="1.3" intercept=".12"/><feFuncG type="linear" slope="1.3" intercept=".12"/><feFuncB type="linear" slope="1.3" intercept=".16"/></feComponentTransfer>
+      <feComposite in="lit2" in2="d" operator="in" result="tex"/>
+      <feGaussianBlur in="d" stdDeviation="3"/><feOffset dx="3" dy="5" result="bo"/>
+      <feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="bo" operator="in" result="sh"/>
+      <feMerge><feMergeNode in="sh"/><feMergeNode in="tex"/></feMerge>
+    </filter>
+    <filter id="groove" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2" seed="8" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" result="g"/>
+      <feOffset in="g" dx="4" dy="6" result="o"/>
+      <feComposite in="g" in2="o" operator="out" result="rim"/>
+      <feGaussianBlur in="rim" stdDeviation="2.5" result="rb"/>
+      <feFlood flood-color="#000" flood-opacity=".75"/><feComposite in2="rb" operator="in" result="rs"/>
+      <feComposite in="rs" in2="g" operator="in" result="inner"/>
+      <feMerge><feMergeNode in="g"/><feMergeNode in="inner"/></feMerge>
+    </filter>
+    <filter id="speck" x="-5%" y="-15%" width="110%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  10 0 0 0 -6.4" result="dots"/>
+      <feComposite in="dots" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <linearGradient id="wet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#44464e"/><stop offset=".5" stop-color="#2b2c32"/><stop offset="1" stop-color="#4a4d57"/>
+    </linearGradient>
+    <symbol id="wm" viewBox="-24 -15 1074 195">
+      <use href="#L" stroke="#f3f3f6" stroke-width="28" filter="url(#ridge)"/>
     </symbol>
   </defs>
 </svg>
@@ -80,8 +124,9 @@ nav ul a:hover{color:var(--ink)}
 
 <style>
 .hero{position:relative;padding-top:clamp(28px,4vw,56px);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(255,42,61,.18),transparent 62%);pointer-events:none}
-.name{margin:0;line-height:0}.name svg{display:block;width:100%;max-width:1100px;height:auto;filter:drop-shadow(0 6px 18px rgba(255,255,255,.08))}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(circle,rgba(255,42,61,.18),transparent 62%);pointer-events:none;z-index:0}
+.hero .wrap{position:relative;z-index:1}
+.name{margin:0;line-height:0}.name svg{display:block;width:100%;max-width:1180px;height:auto;margin-inline:auto}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(20px,3vw,36px)}
 .tag{font-size:clamp(18px,2vw,22px);line-height:1.45;max-width:30ch;margin:0 0 24px}
 .tag em{font-style:normal;color:var(--red)}
@@ -95,7 +140,14 @@ nav ul a:hover{color:var(--ink)}
 </style>
 <header class="band hero" id="top">
   <div class="wrap">
-    <h1 class="name"><svg viewBox="-24 -15 1074 195" role="img" aria-label="soko riot"><use href="#wm"/></svg></h1>
+    <h1 class="name"><svg viewBox="-110 -95 1290 380" role="img" aria-label="soko riot, written in snow">
+      <g transform="rotate(-2 520 90)">
+        <rect x="-70" y="-60" width="1210" height="310" rx="40" fill="#fff" filter="url(#slab)"/>
+        <use href="#L" stroke="#fff" stroke-width="54" filter="url(#ridge)"/>
+        <use href="#L" stroke="url(#wet)" stroke-width="26" filter="url(#groove)"/>
+        <use href="#L" stroke="#fff" stroke-width="24" filter="url(#speck)" opacity=".8"/>
+      </g>
+    </svg></h1>
     <div class="hero-grid">
       <div>
         <p class="tag">Bedroom pop gone loud. Synths, electric guitar and <em>distorted vocals</em>, and a new sound every song.</p>
