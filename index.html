@@ -37,23 +37,22 @@ h2{font-size:13px;font-weight:500;color:var(--dim);margin:40px 0 12px}
 <style>
 header{text-align:center}
 h1{font:900 clamp(76px,22vw,148px)/.84 "Big Shoulders Stencil Display",Impact,sans-serif;margin:0;text-transform:uppercase;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{margin:18px auto 0;color:var(--dim);max-width:34ch}
 </style>
 <header>
   <h1>soko<br>riot</h1>
-  <p class="tag">Bedroom pop with synths, electric guitar and distorted vocals. Austin, TX.</p>
 </header>
 
 <style>
-.listen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:32px}
+.listen{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:36px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:700 16px Archivo,system-ui,sans-serif;cursor:pointer;transition:transform .15s,border-color .15s}
 .btn:hover{transform:translateY(-2px);border-color:#55555c}
 .btn svg{width:20px;height:20px;flex:none}
+.btn .ext{width:15px;height:15px;opacity:.55;margin-left:-2px}
 .btn.hot{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 <nav class="listen" aria-label="Where to listen">
-  <a class="btn hot" href="https://open.spotify.com/search/soko%20riot"><svg aria-hidden="true"><use href="#i-sp"/></svg>Spotify</a>
-  <a class="btn" href="https://music.apple.com/us/search?term=soko%20riot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 3v12.2a3.3 3.3 0 1 1-2-3.04V7.1l-7 1.6v8.5a3.3 3.3 0 1 1-2-3.04V5.5L18 3Z"/></svg>Apple Music</a>
+  <a class="btn" href="https://open.spotify.com/search/soko%20riot" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sp"/></svg>Spotify<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+  <a class="btn" href="https://music.apple.com/us/search?term=soko%20riot" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 3v12.2a3.3 3.3 0 1 1-2-3.04V7.1l-7 1.6v8.5a3.3 3.3 0 1 1-2-3.04V5.5L18 3Z"/></svg>Apple Music<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 </nav>
 
 <style>
@@ -83,7 +82,7 @@ h1{font:900 clamp(76px,22vw,148px)/.84 "Big Shoulders Stencil Display",Impact,sa
   <p>Shows, collabs and press</p>
   <span class="addr">reillysoko2001@gmail.com</span>
   <div class="mail">
-    <a class="btn hot" href="mailto:reillysoko2001@gmail.com?subject=Booking%20inquiry">Email me</a>
+    <a class="btn" href="mailto:reillysoko2001@gmail.com?subject=Booking%20inquiry">Email me</a>
     <button class="btn" id="copy" type="button">Copy email</button>
   </div>
   <p class="copied" id="copied" aria-live="polite"></p>
@@ -116,7 +115,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;margin-top:28px}
   document.getElementById('rel').innerHTML = rel.map(r => {
     const inner = `<span class="art" aria-hidden="true">${esc(r.mark)}</span><span><span class="t">${esc(r.t)}</span><br><span class="s">${esc(r.s)}</span></span>`;
     return r.link
-      ? `<li><a href="${esc(r.link)}">${inner}<span class="go">Play →</span></a></li>`
+      ? `<li><a href="${esc(r.link)}" target="_blank" rel="noopener">${inner}<span class="go">Play ↗</span></a></li>`
       : `<li><div class="soon">${inner}<span class="go">Soon</span></div></li>`;
   }).join('');
 
